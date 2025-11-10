@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: rgb(239, 68, 68);
+  --color-primary-hover: rgb(220, 38, 38);
+  --color-primary-light: rgb(254, 202, 202);
+}
+
+
+
+.my-own {
+  font-family: 'Dancing Script', cursive;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    /* @apply bg-gray-900 text-white; */
+    @apply bg-black text-white;
+
+  }  
+}
+
+@layer utilities {
+  .transition-page {
+    transition: transform 300ms ease-out, opacity 300ms ease-out;
+  }
+}
+
+@layer components {
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors duration-200 cursor-pointer;
+  }
+  
+  .nav-item.active {
+    @apply text-white bg-gray-800;
+  }
+  
+  .nav-item .icon {
+    @apply w-5 h-5;
+  }
+
+  /* Dynamic theme colors */
+  .btn-primary {
+    background-color: var(--color-primary);
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+  
+  .text-primary {
+    color: var(--color-primary);
+  }
+  
+  .border-primary {
+    border-color: var(--color-primary);
+  }
+  
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+  
+  .bg-primary-hover:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  /* Spinning animation for settings icon */
+  .spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+  
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Page transition animations */
+  /* .page-enter { */
+    /* transform: translateX(100%); */
+    /* opacity: 0; */
+  /* } */
+  
+  /* .page-enter-active { */
+    /* transform: translateX(0); */
+    /* opacity: 1; */
+    /* transition: transform 0.3s ease-out, opacity 0.3s ease-out; */
+  /* } */
+  /*  */
+  /* .page-exit { */
+    /* transform: translateX(0); */
+    /* opacity: 1; */
+  /* } */
+  
+  /* .page-exit-active { */
+    /* transform: translateX(-100%); */
+    /* opacity: 0; */
+    /* transition: transform 0.3s ease-out, opacity 0.3s ease-out; */
+  /* } */
+}
